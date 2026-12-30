@@ -616,6 +616,10 @@ export class MCPRuntimeStack extends cdk.Stack {
       runtime: lambda.Runtime.PYTHON_3_12,
       handler: 'eol_scraper.main.handler',
       code: lambda.Code.fromAsset(eolScraperPath, {
+        // Hash the bundled output, not the source. With the default source
+        // hash, a package built without its dependencies stays cached under
+        // the same key and later deploys never replace it.
+        assetHashType: cdk.AssetHashType.OUTPUT,
         bundling: {
           image: lambda.Runtime.PYTHON_3_12.bundlingImage,
           command: [

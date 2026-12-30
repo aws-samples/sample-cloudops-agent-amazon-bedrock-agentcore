@@ -969,7 +969,9 @@ def handler(event, context):
       '  principal is AgentCore::OAuthUser,',
       '  action in [AgentCore::Action::"billingMcp", AgentCore::Action::"pricingMcp"],',
       `  resource == AgentCore::Gateway::"${gatewayArnRef}"`,
-      ');',
+      ') when {',
+      '  principal.hasTag("role")',
+      '};',
     ].join('\n');
 
     const adminOnlyCedar = [
